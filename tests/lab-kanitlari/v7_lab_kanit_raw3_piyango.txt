@@ -1,0 +1,118 @@
+================================================================
+  KozVM Standalone (x64dbg eklentisiz surum) v7
+  VMProtect anti-anti-VM - 3.3.1 / 3.4.0 / 3.5.0 / 3.6.0 / 3.8.0
+  / 3.9.4 / 3.10.1 - yalniz x64
+  v7: 0x4C SABIT CAGIRICI (dispatcher) kancasi — gadget piyangosu
+  yok; kesif asama 2 sbiedll sonrasina kadar tam kosulur; 0x4C cagrisi
+  canli emule edilir (NTSTATUS + veri temizligi); SSN dogrulamasi;
+  cozulmus bellekte dispatcher desen taramasi
+  Ivan Kozlovsky'in KozVM eklentisinden turetilmistir (GPLv2)
+  Sadece kendi yaziliminizda veya izinli arastirmada kullanin!
+================================================================
+
+Korumali dosya konumu
+  (orn. "C:\Users\Admib\Desktop\ImguimDemo.vmp.exe")
+> 
+VMProtect surumu profili:
+  [ 331] VMProtect 3.3.1 - x64
+  [ 340] VMProtect 3.4.0 - x64
+  [ 350] VMProtect 3.5.0 - x64
+  [ 360] VMProtect 3.6.0 - x64
+  [ 380] VMProtect 3.8.0 - x64
+  [ 394] VMProtect 3.9.4 - x64
+  [3101] VMProtect 3.10.1 - x64
+Seciminiz (Enter = son kullanilan: 394): 
+Profil secildi: 394 (VMProtect 3.9.4 - x64)
+Secenekler (INI'den): CPUID=1 Firmware=1 Sandboxie=1 SmbiosSanitize=1 | gizleme=0 ayrilma=0 FirmwareRetry=1 VerboseLog=1 KesifTimeout=0ms Dispatcher=1 Stage2Full=1
+Ayar dosyasi: C:\testdir\KozVM-Standalone.ini
+
+[KozVM] Oturum basladi: profil=394 hedef=C:\testdir\test_raw3.exe
+Hedef surec baslatildi (PID 264). Hedef kapanana kadar bu pencere acik kalacak.
+
+[KozVM] Hedef yuklendi: taban 140000000, giris 140001040, PEB 7FFD0000.
+[KozVM] Sistem kesme noktasina ulasildi; profil kuruluyor (kesif bir sure surebilir).
+[KozVM] 394: sistem kesme noktasindan sentetik giris durumuyla izole kesif baslatiliyor (bu adim bir sure donebilir).
+[KozVM] Kesif butcesi: 300000 ms, komut limiti sinirsiz.
+[KozVM] Kesif: CPUID leaf 00000001 @ 140001056 bulundu (1/3).
+[KozVM] Kesif: CPUID leaf 40000000 @ 14000105F bulundu (2/3).
+[KozVM] Kesif: CPUID leaf 40000003 @ 140001068 bulundu (3/3).
+[KozVM] Kesif: CPUID asamasi tamam; asama 2 (0x4C firmware + sbiedll yolu) izleniyor.
+[KozVM] Kesif asama 2: dis cagri 6FFFFFA4DF58 -> kernel32!GetStdHandle (gercek modulden cozumlendi).
+[KozVM] Kesif asama 2: modellenmemis API GetStdHandle -> STATUS_UNSUCCESSFUL (devam).
+[KozVM] Kesif asama 2: dis cagri 6FFFFFA507D8 -> kernel32!WriteFile (gercek modulden cozumlendi).
+[KozVM] Kesif asama 2: modellenmemis API WriteFile -> STATUS_UNSUCCESSFUL (devam).
+[KozVM] Kesif asama 2: raw NtQuerySystemInformation sinif=0000004C @ 140001004.
+[KozVM] Kesif asama 2: 0x4C cagrisinin SABIT cagiricisi kaydedildi: 14000139A (call, donus 14000139C, gadget 140001004).
+[KozVM] Kesif asama 2: 0x4C sorgusu tampon kucuk; gereken 48 bayt istendi.
+[KozVM] Kesif asama 2: GetModuleHandleA("sbiedll.dll") goruldu; NULL donuldu, yuruyus suruyor (v7 tam kosu).
+[KozVM] Kesif asama 2: raw NtQuerySystemInformation sinif=0000004C @ 14000100F.
+[KozVM] Kesif asama 2: ek 0x4C cagri noktasi kaydedildi: 14000100F (toplam 2).
+[KozVM] Kesif asama 2: temiz sahte RSMB tamponu dondu (32 bayt).
+[KozVM] Kesif asama 2: firmware tarayici imzasi cozulmus bellekte de yok (temizleme kancasina guvenilecek).
+[KozVM] Kesif asama 2: raw NtQuerySystemInformation sinif=0000004C @ 14000101E.
+[KozVM] Kesif asama 2: ek 0x4C cagri noktasi kaydedildi: 14000101E (toplam 3).
+[KozVM] Kesif asama 2: temiz sahte RSMB tamponu dondu (32 bayt).
+[KozVM] Kesif asama 2: raw NtQuerySystemInformation sinif=0000004C @ 140001031.
+[KozVM] Kesif asama 2: ek 0x4C cagri noktasi kaydedildi: 140001031 (toplam 4).
+[KozVM] Kesif asama 2: temiz sahte RSMB tamponu dondu (32 bayt).
+[KozVM] Kesif asama 2: modellenmemis API GetStdHandle -> STATUS_UNSUCCESSFUL (devam).
+[KozVM] Kesif asama 2: modellenmemis API WriteFile -> STATUS_UNSUCCESSFUL (devam).
+[KozVM] Kesif asama 2: modellenmemis API GetStdHandle -> STATUS_UNSUCCESSFUL (devam).
+[KozVM] Kesif asama 2: modellenmemis API WriteFile -> STATUS_UNSUCCESSFUL (devam).
+[KozVM] Kesif asama 2: ExitProcess(1) goruldu; hedef emulasyonda normal sonlandi.
+[KozVM] Kesif asama 2: ExitProcess; emulasyon durduruluyor (toplanan: 1 sabit cagirici, 4 gadget, basarili 0x4C=evet).
+[KozVM] Kesif emulasyonu 7 ms surdu (uc=0, RIP=140001314, yaprak=7, adet=3).
+[KozVM] Kesif asama 2 ozeti: 0x4C sorgusu=4, API noktasi=yok, raw syscall=140001004, tarayici=yok, sbiedll=goruldu (temiz bitti).
+[KozVM] v7: kesif asama 2 1 sabit cagirici buldu (birincisi 14000139A; gadget seciminden bagimsiz yakalanacak).
+[KozVM] v7: kesif asama 2 basarili (STATUS_SUCCESS) 0x4C sorgusunu da gordu.
+[KozVM] 394 hizli kesif tamamlandi: 3 CPUID noktasi, 106 ms.
+[KozVM] SMBIOS temizleme kancagi icin 0x4C cagri noktasi kesifte bulundu: 140001004 (tur 3).
+[KozVM] v5: ikinci 0x4C cagri noktasi kesifte bulundu: 14000100F; ikisi birden kancalanacak.
+[KozVM] v6: ucuncu 0x4C cagri noktasi kesifte bulundu: 14000101E.
+[KozVM] v6: dorduncu 0x4C cagri noktasi kesifte bulundu: 140001031.
+[KozVM] v6: toplam 4 raw 0x4C cagri noktasi izlenecek.
+[KozVM] v7: 1 sabit cagirici (dispatcher) kurulum sirasinda kancalanacak.
+[KozVM] Tarayici imzasi giriste yok; 0x4C temizleme kancasi devrede, imza yine de CPUID asamalarinda aranacak.
+[KozVM] 394: 3 CPUID noktasi salt-okunur kesifle bulundu; yalnizca donanim kesme noktasi, kod degismedi.
+[KozVM] DR dogrulama (sistem bp): DR0=140001056 DR1=14000105F DR2=140001068 DR3=0 DR6=0 DR7=715
+[KozVM] Giris bekcisi kuruldu (NtContinue sonrasi DR yenileme icin): sayfa 140001000, EP 140001040.
+[KozVM] Giris noktasina ulasildi (NtContinue sonrasi); donanim kesme noktalari yeniden uygulandi.
+[KozVM] DR dogrulama (giris noktasinda): DR0=140001056 DR1=14000105F DR2=140001068 DR3=0 DR6=0 DR7=715
+[KozVM] v6: SSN desen taramasi yeni nokta bulamadi (toplam izlenen: 4).
+[KozVM] CPUID leaf 00000001 islendi (140001056).
+[KozVM] v6: SSN desen taramasi yeni nokta bulamadi (toplam izlenen: 4).
+[KozVM] CPUID leaf 40000000 islendi (14000105F).
+[KozVM] v6: SSN desen taramasi yeni nokta bulamadi (toplam izlenen: 4).
+[KozVM] CPUID leaf 40000003 islendi (140001068).
+[KozVM] Yerel CPUID asamasi 44 ms'de tamamlandi.
+[KozVM] Profil 394 kabul edilen CPUID yolu tamamlandi; tum KozVM korumalari kaldirildi.
+[KozVM] v7: 0x4C SABIT CAGIRICI (dispatcher) kancalandi: 14000139A (call, 2 bayt; cagri emule edilecek — gadget secimi onemsiz).
+[KozVM] v7: dispatcher desen taramasi yeni cagirici bulamadi (toplam: 1).
+[KozVM] v6: 0x4C cagri noktasi kancalandi: 140001004 (raw syscall; donus TF ile).
+[KozVM] v6: 0x4C cagri noktasi kancalandi: 14000100F (raw syscall; donus TF ile).
+[KozVM] v6: 0x4C cagri noktasi kancalandi: 14000101E (raw syscall; donus TF ile).
+[KozVM] UYARI: 0x4C noktasi (140001031) kancalanamadi (bos slot yok); bu noktadan gelen sorgular temizlenmeyecek.
+[KozVM] UYARI: 0x4C noktalarinin bir kismi kancalanamadi (DR slot limiti).
+[KozVM] v6: SSN desen taramasi yeni nokta bulamadi (toplam izlenen: 4).
+[KozVM] UYARI: sbiedll modul kancasi icin slot yok (donus rezervi); Sandboxie ortami disinda kritik degil.
+[KozVM] UYARI: firmware tarayicisi hic bulunamadi; firmware kontrolu 0x4C temizleme kancasiyla kapsanacak.
+[KozVM] Firmware ve modul izlemesi kuruldu.
+[hedef] cpuid zinciri tamam
+[KozVM] v7: 0x4C cagrisi SABIT CAGIRICIDA yakalandi ve temizlendi: cagirici 14000139A, NTSTATUS=00000000, RL=319, 0 VM izi silindi (gadget secimi onemsiz).
+[KozVM] v7: 0x4C cagrisi SABIT CAGIRICIDA yakalandi ve temizlendi: cagirici 14000139A, NTSTATUS=00000000, RL=319, 0 VM izi silindi (gadget secimi onemsiz).
+[KozVM] v7: 0x4C cagrisi SABIT CAGIRICIDA yakalandi ve temizlendi: cagirici 14000139A, NTSTATUS=00000000, RL=319, 0 VM izi silindi (gadget secimi onemsiz).
+[KozVM] v7: 0x4C cagrisi SABIT CAGIRICIDA yakalandi ve temizlendi: cagirici 14000139A, NTSTATUS=00000000, RL=319, 0 VM izi silindi (gadget secimi onemsiz).
+[hedef] 4 cagri tamam (gadget 1/3/5/7)[hedef] SONUC: VMware SILINDI[KozVM] Cikis aninda iplik baglami alinamadi; yigin dökümü yok.
+
+----------------------------------------------------------------
+Hedef surec sonlandi (cikis kodu 0 / 0x00000000).
+Toplam calisma suresi : 191 ms
+CPUID leaf 1 (hipervizor biti) : 1 kez islendi
+CPUID vendor yapragi (Microsoft Hv) : 1 kez islendi
+CPUID yetki yapragi (CreatePartitions) : 1 kez islendi
+SMBIOS/firmware temizligi (0x4C)      : 4 kez yapildi
+0x4C sabit cagirici yakalamasi       : 4 kez
+Temizlikte silinen VM izi sayisi     : 0
+Ayrinti icin KozVM-Standalone.log dosyasina bakin.
+----------------------------------------------------------------
+Cikmak icin Enter'a basin...

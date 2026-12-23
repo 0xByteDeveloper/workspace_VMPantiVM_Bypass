@@ -1,0 +1,6 @@
+# Derleme/vs. artiklari
+tests/build_test_sanitize/
+tests/build_test_dispatcher/
+*.log
+__pycache__/
+*.pdb
